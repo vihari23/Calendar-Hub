@@ -1,0 +1,19 @@
+{
+  "source": "https://www.statefarmstadium.com/events",
+  "verified_on": "2026-11-21",
+  "preview_only": true,
+  "event_count": 10,
+  "cardinals_games": 0,
+  "dates_and_times_policy": "Use confirmed starts; date-only TBA; unknown finishes unspecified",
+  "automatic_refresh_active": false,
+  "other_project_fixes": [
+    "official source ledger",
+    "stable UID and exact date deduplication",
+    "Phoenix timezone",
+    "no guessed times",
+    "official source audit trail",
+    "Cardinals exclusions",
+    "ICS CRLF line folding",
+    "source discrepancy review before automated additions"
+  ]
+}

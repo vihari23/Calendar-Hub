@@ -1,0 +1,135 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Vihari Stadium Calendar//Non Cardinals Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:State Farm Stadium Events (No Cardinals Games)
+X-WR-TIMEZONE:America/Phoenix
+X-VIHARI-GENERATED-UTC:20261122T004900Z
+REFRESH-INTERVAL;VALUE=DURATION:PT24H
+BEGIN:VEVENT
+UID:stadium-20261121-ye-liveinphoenix@vihari-calendar
+DTSTAMP:20261122T004900Z
+SUMMARY:Ye - Live in Phoenix
+DTSTART:20261122T033000Z
+LOCATION:State Farm Stadium\, 1 Cardinals Drive\, Glendale\, AZ 85305\, USA
+DESCRIPTION:Official event source: https://www.statefarmstadium.com/events/
+ detail/ye-liveinphoenix. Check for changes. Unknown finish times are not 
+ guessed\; TBA start appears date-only.
+URL:https://www.statefarmstadium.com/events/detail/ye-liveinphoenix
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:stadium-20261212-frontrowcardshow-1@vihari-calendar
+DTSTAMP:20261122T004900Z
+SUMMARY:Front Row Card Show
+DTSTART:20261212T180000Z
+DTEND:20261213T000000Z
+LOCATION:State Farm Stadium\, 1 Cardinals Drive\, Glendale\, AZ 85305\, USA
+DESCRIPTION:Official event source: https://www.statefarmstadium.com/events/
+ detail/frontrowcardshow-1. Check for changes. Unknown finish times are no
+ t guessed\; TBA start appears date-only.
+URL:https://www.statefarmstadium.com/events/detail/frontrowcardshow-1
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:stadium-20261213-frontrowcardshow-1@vihari-calendar
+DTSTAMP:20261122T004900Z
+SUMMARY:Front Row Card Show
+DTSTART:20261213T180000Z
+DTEND:20261214T000000Z
+LOCATION:State Farm Stadium\, 1 Cardinals Drive\, Glendale\, AZ 85305\, USA
+DESCRIPTION:Official event source: https://www.statefarmstadium.com/events/
+ detail/frontrowcardshow-1. Check for changes. Unknown finish times are no
+ t guessed\; TBA start appears date-only.
+URL:https://www.statefarmstadium.com/events/detail/frontrowcardshow-1
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:stadium-20261230-vrbo-fiesta-bowl-2@vihari-calendar
+DTSTAMP:20261122T004900Z
+SUMMARY:Vrbo Fiesta Bowl - CFP Quarterfinal
+DTSTART:20261231T003000Z
+LOCATION:State Farm Stadium\, 1 Cardinals Drive\, Glendale\, AZ 85305\, USA
+DESCRIPTION:Official event source: https://www.statefarmstadium.com/events/
+ detail/vrbo-fiesta-bowl-2. Check for changes. Unknown finish times are no
+ t guessed\; TBA start appears date-only.
+URL:https://www.statefarmstadium.com/events/detail/vrbo-fiesta-bowl-2
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:stadium-20270206-wwe-rr@vihari-calendar
+DTSTAMP:20261122T004900Z
+SUMMARY:WWE Royal Rumble
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+LOCATION:State Farm Stadium\, 1 Cardinals Drive\, Glendale\, AZ 85305\, USA
+DESCRIPTION:Official event source: https://www.statefarmstadium.com/events/
+ detail/wwe-rr. Check for changes. Unknown finish times are not guessed\; 
+ TBA start appears date-only.
+URL:https://www.statefarmstadium.com/events/detail/wwe-rr
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:stadium-20270213-monster-energy-ama-supercross-2027@vihari-calendar
+DTSTAMP:20261122T004900Z
+SUMMARY:Monster Energy AMA Supercross
+DTSTART:20270213T233000Z
+LOCATION:State Farm Stadium\, 1 Cardinals Drive\, Glendale\, AZ 85305\, USA
+DESCRIPTION:Official event source: https://www.statefarmstadium.com/events/
+ detail/monster-energy-ama-supercross-2027. Check for changes. Unknown fin
+ ish times are not guessed\; TBA start appears date-only.
+URL:https://www.statefarmstadium.com/events/detail/monster-energy-ama-super
+ cross-2027
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:stadium-20270402-tgtgtour@vihari-calendar
+DTSTAMP:20261122T004900Z
+SUMMARY:Harry Styles - Together\, Together Tour
+DTSTART:20270403T024500Z
+LOCATION:State Farm Stadium\, 1 Cardinals Drive\, Glendale\, AZ 85305\, USA
+DESCRIPTION:Official event source: https://www.statefarmstadium.com/events/
+ detail/tgtgtour. Check for changes. Unknown finish times are not guessed\
+ ; TBA start appears date-only.
+URL:https://www.statefarmstadium.com/events/detail/tgtgtour
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:stadium-20270403-tgtgtour@vihari-calendar
+DTSTAMP:20261122T004900Z
+SUMMARY:Harry Styles - Together\, Together Tour
+DTSTART:20270404T024500Z
+LOCATION:State Farm Stadium\, 1 Cardinals Drive\, Glendale\, AZ 85305\, USA
+DESCRIPTION:Official event source: https://www.statefarmstadium.com/events/
+ detail/tgtgtour. Check for changes. Unknown finish times are not guessed\
+ ; TBA start appears date-only.
+URL:https://www.statefarmstadium.com/events/detail/tgtgtour
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:stadium-20270410-arizonasupershow-2027@vihari-calendar
+DTSTAMP:20261122T004900Z
+SUMMARY:Arizona Super Show
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+LOCATION:State Farm Stadium\, 1 Cardinals Drive\, Glendale\, AZ 85305\, USA
+DESCRIPTION:Official event source: https://www.statefarmstadium.com/events/
+ detail/arizonasupershow-2027. Check for changes. Unknown finish times are
+  not guessed\; TBA start appears date-only.
+URL:https://www.statefarmstadium.com/events/detail/arizonasupershow-2027
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:stadium-20270508-monster-jam-may8@vihari-calendar
+DTSTAMP:20261122T004900Z
+SUMMARY:Monster Jam
+DTSTART:20270509T000000Z
+LOCATION:State Farm Stadium\, 1 Cardinals Drive\, Glendale\, AZ 85305\, USA
+DESCRIPTION:Official event source: https://www.statefarmstadium.com/events/
+ detail/monster-jam-may8. Check for changes. Unknown finish times are not 
+ guessed\; TBA start appears date-only.
+URL:https://www.statefarmstadium.com/events/detail/monster-jam-may8
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
