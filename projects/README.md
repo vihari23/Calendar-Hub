@@ -28,3 +28,5 @@ Adding a feed to Apple Calendar must be performed on the person's iPhone/Mac: Se
 
 
 Workday recurrence generator: `projects/workday_recurrences.py`. Weekly entries represent scheduled CHECKS, not validated tenant events. Source dates may change, and no automatic claim of Workday Community access is made. The public calendar remains a single unchanged subscribable ICS feed.
+
+- `state-farm-stadium`: stadium concerts, shows, family events and non-Cardinals sports. Independently sourced and audited, Cardinals games excluded, start/end times never guessed. See `projects/state-farm-stadium/README.md`.

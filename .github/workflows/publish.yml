@@ -37,9 +37,9 @@ jobs:
           python -m unittest discover -s tests -v
           node --input-type=module --check < scriptable/CalendarHubWidget.js
           node tests/test_scriptable.mjs
-      - name: Build and validate four independent ICS feeds
+      - name: Build and validate five independent ICS feeds
         run: |
-          python -m unittest projects.test_feeds projects.test_temple_extraction projects.test_source_audits projects.test_ekta_events projects.test_dated_temple_events projects.test_temple_reconciliation -v
+          python -m unittest projects.test_feeds projects.test_temple_extraction projects.test_source_audits projects.test_ekta_events projects.test_dated_temple_events projects.test_temple_reconciliation projects.test_stadium_events -v
           python -m projects.build_feeds --out dist/feeds
       - name: Verify live ICS feeds and generate dashboard
         env:
@@ -85,7 +85,7 @@ jobs:
           from html import unescape
           from urllib.request import Request, urlopen
           root="https://vihari23.github.io/Calendar-Hub/"
-          expected=("arizona-telugu","phoenix-temples","workday-releases","phoenix-road-closures")
+          expected=("arizona-telugu","phoenix-temples","workday-releases","phoenix-road-closures","state-farm-stadium")
           def fetch(name):
               last=None
               for attempt in range(10):
@@ -101,7 +101,7 @@ jobs:
               raise RuntimeError(name+": failed public fetch: "+str(last))
           status=json.loads(fetch("status.json"))
           names={f["id"]:f for f in status["feeds"]}
-          assert len(names)==7 and all(slug in names for slug in expected),names
+          assert len(names)==8 and all(slug in names for slug in expected),names
           stamp=datetime.fromisoformat(status["checked_at_utc"])
           assert datetime.now(timezone.utc)-stamp<timedelta(minutes=30),"Hub status is not from latest publication"
           widget=json.loads(fetch("widget.json"))
@@ -139,6 +139,8 @@ jobs:
           telugu=json.loads(fetch("feeds/telugu-review.json"))
           workday=json.loads(fetch("feeds/workday-review.json"))
           road=json.loads(fetch("feeds/road-audit.json"))
+          stadium=json.loads(fetch("feeds/stadium-audit.json"))
+          assert stadium["source_index"]=="https://www.statefarmstadium.com/events"
           assert len(telugu["source_audits"])==telugu["registered_sources"]==12
           assert len(workday["source_audits"])==workday["registered_sources"]==4
           assert len(road["source_audits"])==road["checked_sources"]==road["registered_sources"]==3
@@ -157,10 +159,13 @@ jobs:
               assert body.count(b"BEGIN:VEVENT")==names[slug]["events"],slug+" event count does not match published Hub"
               assert body.count(b"BEGIN:VEVENT")==source[slug]["events"],slug+" event count does not match source report"
               assert all(len(x)<=75 for x in body.split(b"\r\n")),slug+" ICS line exceeds 75 octets"
+              if slug=="state-farm-stadium":
+                  assert names[slug]["events"]>=8,"Stadium schedule unexpectedly incomplete"
+                  assert b"SUMMARY:Cardinals vs." not in body and b" vs. Cardinals" not in body, "Cardinals game included"
               print(slug,"HTTP 200; RFC-style ICS boundaries valid; events",names[slug]["events"])
           html=fetch("index.html").decode("utf-8")
           assert all(names[slug]["name"] in unescape(html) for slug in expected)
-          print("Public dashboard, seven feeds, widget, source diagnostics: verified")
+          print("Public dashboard, eight feeds, widget, source diagnostics: verified")
           PY
       - name: Fail if monitoring detected unhealthy sources
         run: |

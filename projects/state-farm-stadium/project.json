@@ -1,0 +1,83 @@
+{
+  "name": "State Farm Stadium Events (No Cardinals Games)",
+  "timezone": "America/Phoenix",
+  "sources": [
+    {
+      "name": "State Farm Stadium official event index",
+      "url": "https://www.statefarmstadium.com/events",
+      "import": "official-index-and-detail"
+    }
+  ],
+  "events": [
+    {
+      "title": "Ye — Live in Phoenix",
+      "date": "2026-11-21",
+      "start": "20:30",
+      "source": "https://www.statefarmstadium.com/events/detail/ye-liveinphoenix",
+      "note": "Official event starts at 8:30 PM MST; finish time not announced."
+    },
+    {
+      "title": "Front Row Card Show",
+      "date": "2026-12-12",
+      "start": "11:00",
+      "end": "17:00",
+      "source": "https://www.statefarmstadium.com/events/detail/frontrowcardshow-1",
+      "note": "Official show hours 11 AM–5 PM (Saturday)."
+    },
+    {
+      "title": "Front Row Card Show",
+      "date": "2026-12-13",
+      "start": "11:00",
+      "end": "17:00",
+      "source": "https://www.statefarmstadium.com/events/detail/frontrowcardshow-1",
+      "note": "Official show hours 11 AM–5 PM (Sunday)."
+    },
+    {
+      "title": "Vrbo Fiesta Bowl — CFP Quarterfinal",
+      "date": "2026-12-30",
+      "start": "17:30",
+      "source": "https://www.statefarmstadium.com/events/detail/vrbo-fiesta-bowl-2",
+      "note": "Official kickoff 5:30 PM MST; finish time not announced."
+    },
+    {
+      "title": "WWE Royal Rumble",
+      "date": "2027-02-06",
+      "source": "https://www.statefarmstadium.com/events/detail/wwe-rr",
+      "note": "Official event date; start time TBA. Date-only placeholder."
+    },
+    {
+      "title": "Monster Energy AMA Supercross",
+      "date": "2027-02-13",
+      "start": "16:30",
+      "source": "https://www.statefarmstadium.com/events/detail/monster-energy-ama-supercross-2027",
+      "note": "Official event start 4:30 PM MST; finish time not announced."
+    },
+    {
+      "title": "Harry Styles — Together, Together Tour",
+      "date": "2027-04-02",
+      "start": "19:45",
+      "source": "https://www.statefarmstadium.com/events/detail/tgtgtour",
+      "note": "April 2 show starts 7:45 PM MST; finish time not announced."
+    },
+    {
+      "title": "Harry Styles — Together, Together Tour",
+      "date": "2027-04-03",
+      "start": "19:45",
+      "source": "https://www.statefarmstadium.com/events/detail/tgtgtour",
+      "note": "April 3 show starts 7:45 PM MST; finish time not announced."
+    },
+    {
+      "title": "Arizona Super Show",
+      "date": "2027-04-10",
+      "source": "https://www.statefarmstadium.com/events/detail/arizonasupershow-2027",
+      "note": "Official event date; start time TBA. Date-only placeholder."
+    },
+    {
+      "title": "Monster Jam",
+      "date": "2027-05-08",
+      "start": "17:00",
+      "source": "https://www.statefarmstadium.com/events/detail/monster-jam-may8",
+      "note": "Official main show 5:00 PM MST; Pit Party separate."
+    }
+  ]
+}

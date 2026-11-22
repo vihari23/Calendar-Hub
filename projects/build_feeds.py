@@ -530,6 +530,9 @@ def build(out,now=None,network=True):
             "warnings":errors,"notes":notes,
             "generated_utc":now.astimezone(UTC).isoformat()}
         print(slug,report[slug])
+    # Fifth independent source-backed feed; other four generators are unchanged.
+    from projects.stadium_events import build as build_stadium
+    report["state-farm-stadium"]=build_stadium(out, ROOT/"state-farm-stadium"/"project.json", now=now, network=network)
     (out/"source-status.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     return report
 

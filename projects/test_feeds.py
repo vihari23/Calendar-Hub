@@ -13,10 +13,10 @@ class FeedTests(unittest.TestCase):
         self.assertFalse(e["all_day"])
         with self.assertRaises(ValueError):
             normalize({"title":"bad","start":"2026-11-14T11:00:00-07:00","end":"2026-11-14T10:00:00-07:00"})
-    def test_all_four_calendars_offline(self):
+    def test_all_five_calendars_offline(self):
         with tempfile.TemporaryDirectory() as d:
             results=build(d,datetime(2026,11,14,12,0,tzinfo=ZoneInfo("America/Phoenix")),network=False)
-            self.assertEqual(len(results),4)
+            self.assertEqual(len(results),5)
             for slug,stats in results.items():
                 raw=(Path(d)/(slug+".ics")).read_bytes()
                 self.assertTrue(raw.startswith(b"BEGIN:VCALENDAR\r\n"))
