@@ -446,6 +446,13 @@ def build(out,now=None,network=True):
             calendar_checkpoints=build_workday_events(manifest["events"],now)
             events.extend(normalize(item) for item in calendar_checkpoints)
             notes_for_workday=f"{len(calendar_checkpoints)} source-labeled schedule checks and planning milestones generated"
+        if slug=="phoenix-temples" and manifest.get("regular_schedules"):
+            from projects.temple_recurrences import build_regular_events
+            dated_days={(s,e["start"] if e["all_day"] else e["start"].date())
+                        for e in events for s in {x["source"] for x in manifest["regular_schedules"]}
+                        if e.get("source")==s}
+            regular=build_regular_events(manifest["regular_schedules"],now,skip=dated_days)
+            events.extend(normalize(item) for item in regular)
         # Published subscriptions contain current or future events only. Historical
         # audit records remain in project.json, not on subscribers' calendars.
         def still_relevant(event):

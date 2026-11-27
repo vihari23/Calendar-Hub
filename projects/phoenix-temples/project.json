@@ -258,5 +258,126 @@
       "source_name": "Ekta Mandir November 2026 temple events flyer",
       "source_url": "https://www.ektamandiraz.org/wp-content/uploads/2026/11/WhatsApp-Image-2026-10-31-at-8.02.49-AM-569x1024.jpeg"
     }
+  ],
+  "regular_schedules": [
+    {
+      "location": "Sri Bhakta Hanumaan Temple, 10225 N Metro Parkway E, Phoenix, AZ 85051",
+      "url": "https://static.wixstatic.com/media/f66c54_cbf67c6a2f864e80a482c05e172792e2~mv2.jpeg",
+      "source": "Sri Bhakta Hanuman Temple",
+      "title": "Sri Bhakta Hanuman Temple — Sri Siva Rudra Abhishekam",
+      "weekday": "Monday",
+      "start_time": "19:00",
+      "schedule_text": "official Temple Hours & Pooja Schedule flyer: Every Monday 7:00 PM"
+    },
+    {
+      "location": "Sri Bhakta Hanumaan Temple, 10225 N Metro Parkway E, Phoenix, AZ 85051",
+      "url": "https://static.wixstatic.com/media/f66c54_cbf67c6a2f864e80a482c05e172792e2~mv2.jpeg",
+      "source": "Sri Bhakta Hanuman Temple",
+      "title": "Sri Bhakta Hanuman Temple — Sri Hanuman Special Puja, Chalisa Path & Vada Mala Pooja",
+      "weekday": "Tuesday",
+      "start_time": "19:00",
+      "schedule_text": "official Temple Hours & Pooja Schedule flyer: Every Tuesday 7:00 PM, with Annadanam"
+    },
+    {
+      "location": "Sri Bhakta Hanumaan Temple, 10225 N Metro Parkway E, Phoenix, AZ 85051",
+      "url": "https://static.wixstatic.com/media/f66c54_cbf67c6a2f864e80a482c05e172792e2~mv2.jpeg",
+      "source": "Sri Bhakta Hanuman Temple",
+      "title": "Sri Bhakta Hanuman Temple — Sri Krishna Pooja",
+      "weekday": "Wednesday",
+      "start_time": "19:00",
+      "schedule_text": "official Temple Hours & Pooja Schedule flyer: Every Wednesday 7:00 PM"
+    },
+    {
+      "location": "Sri Bhakta Hanumaan Temple, 10225 N Metro Parkway E, Phoenix, AZ 85051",
+      "url": "https://static.wixstatic.com/media/f66c54_cbf67c6a2f864e80a482c05e172792e2~mv2.jpeg",
+      "source": "Sri Bhakta Hanuman Temple",
+      "title": "Sri Bhakta Hanuman Temple — Sri Rama Parivar Pooja",
+      "weekday": "Thursday",
+      "start_time": "19:00",
+      "schedule_text": "official Temple Hours & Pooja Schedule flyer: Every Thursday 7:00 PM"
+    },
+    {
+      "location": "Sri Bhakta Hanumaan Temple, 10225 N Metro Parkway E, Phoenix, AZ 85051",
+      "url": "https://static.wixstatic.com/media/f66c54_cbf67c6a2f864e80a482c05e172792e2~mv2.jpeg",
+      "source": "Sri Bhakta Hanuman Temple",
+      "title": "Sri Bhakta Hanuman Temple — Sri Maha Lakshmi Pooja & Lalitha Sahasranama Parayanam",
+      "weekday": "Friday",
+      "start_time": "19:00",
+      "schedule_text": "official Temple Hours & Pooja Schedule flyer: Every Friday 7:00 PM"
+    },
+    {
+      "location": "Sri Bhakta Hanumaan Temple, 10225 N Metro Parkway E, Phoenix, AZ 85051",
+      "url": "https://static.wixstatic.com/media/f66c54_cbf67c6a2f864e80a482c05e172792e2~mv2.jpeg",
+      "source": "Sri Bhakta Hanuman Temple",
+      "title": "Sri Bhakta Hanuman Temple — Sri Hanuman Abhishekam",
+      "weekday": "Saturday",
+      "start_time": "11:00",
+      "schedule_text": "official Temple Hours & Pooja Schedule flyer: Every First Saturday 11:00 AM",
+      "weeks_of_month": [
+        1
+      ]
+    },
+    {
+      "location": "Sri Bhakta Hanumaan Temple, 10225 N Metro Parkway E, Phoenix, AZ 85051",
+      "url": "https://static.wixstatic.com/media/f66c54_cbf67c6a2f864e80a482c05e172792e2~mv2.jpeg",
+      "source": "Sri Bhakta Hanuman Temple",
+      "title": "Sri Bhakta Hanuman Temple — Sri Venkateswara Swamy Abhishekam",
+      "weekday": "Saturday",
+      "start_time": "11:00",
+      "schedule_text": "official Temple Hours & Pooja Schedule flyer: Every Second Saturday 11:00 AM",
+      "weeks_of_month": [
+        2
+      ]
+    },
+    {
+      "location": "Sri Bhakta Hanumaan Temple, 10225 N Metro Parkway E, Phoenix, AZ 85051",
+      "url": "https://static.wixstatic.com/media/f66c54_cbf67c6a2f864e80a482c05e172792e2~mv2.jpeg",
+      "source": "Sri Bhakta Hanuman Temple",
+      "title": "Sri Bhakta Hanuman Temple — Sri Vishnu Sahasranama Parayanam",
+      "weekday": "Saturday",
+      "start_time": "18:30",
+      "schedule_text": "official Temple Hours & Pooja Schedule flyer: Every Second Saturday 6:30 PM",
+      "weeks_of_month": [
+        2
+      ]
+    },
+    {
+      "location": "Sri Bhakta Hanumaan Temple, 10225 N Metro Parkway E, Phoenix, AZ 85051",
+      "url": "https://static.wixstatic.com/media/f66c54_cbf67c6a2f864e80a482c05e172792e2~mv2.jpeg",
+      "source": "Sri Bhakta Hanuman Temple",
+      "title": "Sri Bhakta Hanuman Temple — Sri Sudarshana Homam",
+      "weekday": "Saturday",
+      "start_time": "11:00",
+      "schedule_text": "official Temple Hours & Pooja Schedule flyer: Every Third Saturday 11:00 AM",
+      "weeks_of_month": [
+        3
+      ]
+    },
+    {
+      "location": "Sri Bhakta Hanumaan Temple, 10225 N Metro Parkway E, Phoenix, AZ 85051",
+      "url": "https://static.wixstatic.com/media/f66c54_cbf67c6a2f864e80a482c05e172792e2~mv2.jpeg",
+      "source": "Sri Bhakta Hanuman Temple",
+      "title": "Sri Bhakta Hanuman Temple — Sri Hanuman Sahasranama Archana",
+      "weekday": "Saturday",
+      "start_time": "11:00",
+      "schedule_text": "official Temple Hours & Pooja Schedule flyer: Every Fourth Saturday 11:00 AM",
+      "weeks_of_month": [
+        4
+      ]
+    },
+    {
+      "location": "Sri Bhakta Hanumaan Temple, 10225 N Metro Parkway E, Phoenix, AZ 85051",
+      "url": "https://static.wixstatic.com/media/f66c54_cbf67c6a2f864e80a482c05e172792e2~mv2.jpeg",
+      "source": "Sri Bhakta Hanuman Temple",
+      "title": "Sri Bhakta Hanuman Temple — Sundara Kand Path",
+      "weekday": "Saturday",
+      "start_time": "17:00",
+      "schedule_text": "official Temple Hours & Pooja Schedule flyer: Every First, Third and Fourth Saturday 5:00 PM",
+      "weeks_of_month": [
+        1,
+        3,
+        4
+      ]
+    }
   ]
 }

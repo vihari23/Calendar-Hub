@@ -47,3 +47,15 @@ python -m unittest projects.test_temple_reconciliation -v
 A syntactically healthy ICS or a completed image scan does not imply full
 completeness. The audit is restricted to accessible registered source pages,
 bounded image/PDF scans, and manually verified poster events.
+
+## Regular weekly temple services
+
+`regular_schedules` in `projects/phoenix-temples/project.json` lists services a
+temple publishes as standing weekly schedules (currently Sri Bhakta Hanuman
+Temple's official "Temple Hours & Pooja Schedule" flyer). `projects/temple_recurrences.py`
+expands them into dated entries over a rolling 8-week window each run. They are
+titled "(weekly schedule)", marked TENTATIVE, and use a 60-minute display window
+because the temple publishes start times only. A dated announcement from the same
+temple on the same day replaces that day's regular entries. Lunar observances
+(Pradosham, Krittikai) and daily Nitya Pooja/Arati are not generated. Update the
+list when the temple changes its flyer.
