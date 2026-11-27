@@ -378,6 +378,205 @@
         3,
         4
       ]
+    },
+    {
+      "title": "Sri Venkata Krishna Kshetra Temple — Rudra Abhishekam",
+      "location": "Sri Venkata Krishna Kshetra Temple, 615 S Beck Ave, Tempe, AZ 85281",
+      "url": "https://www.aztemple.org/religious-services",
+      "source": "Sri Venkata Krishna Kshetra Temple",
+      "weekday": "Monday",
+      "schedule_text": "official Religious Services page: Rudra Abhishekam (Every Monday), no time listed"
+    },
+    {
+      "title": "Sri Venkata Krishna Kshetra Temple — Venkateshwara Abhishekam",
+      "location": "Sri Venkata Krishna Kshetra Temple, 615 S Beck Ave, Tempe, AZ 85281",
+      "url": "https://www.aztemple.org/religious-services",
+      "source": "Sri Venkata Krishna Kshetra Temple",
+      "weekday": "Saturday",
+      "schedule_text": "official Religious Services page: Venkateshwara Abhishekam (Every Saturday), no time listed"
+    },
+    {
+      "title": "Sri Lalitha Temple — Shiva Abhishekam",
+      "location": "Sri Lalitha Temple, 3210 W Bell Rd, Phoenix, AZ 85053",
+      "url": "https://srilalithatemple.org/temple-events/",
+      "source": "Sri Lalitha Temple",
+      "weekday": "Monday",
+      "schedule_text": "official Temple Events Schedule table: Every Monday 07:00 PM",
+      "start_time": "19:00"
+    },
+    {
+      "title": "Sri Lalitha Temple — Hanuman Chalisa Parayanam",
+      "location": "Sri Lalitha Temple, 3210 W Bell Rd, Phoenix, AZ 85053",
+      "url": "https://srilalithatemple.org/temple-events/",
+      "source": "Sri Lalitha Temple",
+      "weekday": "Tuesday",
+      "schedule_text": "official Temple Events Schedule table: Every Tuesday 07:00 PM",
+      "start_time": "19:00"
+    },
+    {
+      "title": "Sri Lalitha Temple — Sri Lalitha Devi Abhishekam",
+      "location": "Sri Lalitha Temple, 3210 W Bell Rd, Phoenix, AZ 85053",
+      "url": "https://srilalithatemple.org/temple-events/",
+      "source": "Sri Lalitha Temple",
+      "weekday": "Friday",
+      "schedule_text": "official Temple Events Schedule table: Every Friday 06:30 PM",
+      "start_time": "18:30"
+    },
+    {
+      "title": "Sri Lalitha Temple — Sri Lalitha Sahasra Parayanam",
+      "location": "Sri Lalitha Temple, 3210 W Bell Rd, Phoenix, AZ 85053",
+      "url": "https://srilalithatemple.org/temple-events/",
+      "source": "Sri Lalitha Temple",
+      "weekday": "Friday",
+      "schedule_text": "official Temple Events Schedule table: Every Friday 07:00 PM",
+      "start_time": "19:00"
+    },
+    {
+      "title": "Sri Lalitha Temple — Navagraha Abhishekam",
+      "location": "Sri Lalitha Temple, 3210 W Bell Rd, Phoenix, AZ 85053",
+      "url": "https://srilalithatemple.org/temple-events/",
+      "source": "Sri Lalitha Temple",
+      "weekday": "Saturday",
+      "schedule_text": "official Temple Events Schedule table: Every Saturday 11:00 AM",
+      "start_time": "11:00"
+    },
+    {
+      "title": "Sri Lalitha Temple — Sri Saraswati Devi Abhishekam",
+      "location": "Sri Lalitha Temple, 3210 W Bell Rd, Phoenix, AZ 85053",
+      "url": "https://srilalithatemple.org/temple-events/",
+      "source": "Sri Lalitha Temple",
+      "weekday": "Saturday",
+      "schedule_text": "official Temple Events Schedule table: Every Saturday 06:30 PM",
+      "start_time": "18:30"
+    },
+    {
+      "title": "Sri Lalitha Temple — Sri Maha Lakshmi Devi Abhishekam",
+      "location": "Sri Lalitha Temple, 3210 W Bell Rd, Phoenix, AZ 85053",
+      "url": "https://srilalithatemple.org/temple-events/",
+      "source": "Sri Lalitha Temple",
+      "weekday": "Sunday",
+      "schedule_text": "official Temple Events Schedule table: Every Sunday 06:30 PM",
+      "start_time": "18:30"
+    },
+    {
+      "title": "Hindu Temple of Arizona — Hanuman Ji Puja",
+      "location": "Hindu Temple of Arizona, 3033 Hayden Rd, Scottsdale, AZ 85251",
+      "url": "https://hindutempleaz.org/",
+      "source": "Hindu Temple of Arizona",
+      "weekday": "Tuesday",
+      "schedule_text": "official homepage Weekly Puja Schedule: Every Tuesday 7:00 PM – 9:00 PM",
+      "start_time": "19:00",
+      "end_time": "21:00"
+    },
+    {
+      "title": "Hindu Temple of Arizona — Venkateswara Swami Puja",
+      "location": "Hindu Temple of Arizona, 3033 Hayden Rd, Scottsdale, AZ 85251",
+      "url": "https://hindutempleaz.org/",
+      "source": "Hindu Temple of Arizona",
+      "weekday": "Saturday",
+      "schedule_text": "official homepage Weekly Puja Schedule: Every Saturday 10:00 AM till Noon",
+      "start_time": "10:00",
+      "end_time": "12:00"
+    },
+    {
+      "title": "Hindu Temple of Arizona — Ram Parivar Puja",
+      "location": "Hindu Temple of Arizona, 3033 Hayden Rd, Scottsdale, AZ 85251",
+      "url": "https://hindutempleaz.org/",
+      "source": "Hindu Temple of Arizona",
+      "weekday": "Sunday",
+      "schedule_text": "official homepage Weekly Puja Schedule: Sunday Puja rotation, 1st Sunday; no time listed",
+      "weeks_of_month": [
+        1
+      ]
+    },
+    {
+      "title": "Hindu Temple of Arizona — Shri Jagannathji Puja",
+      "location": "Hindu Temple of Arizona, 3033 Hayden Rd, Scottsdale, AZ 85251",
+      "url": "https://hindutempleaz.org/",
+      "source": "Hindu Temple of Arizona",
+      "weekday": "Sunday",
+      "schedule_text": "official homepage Weekly Puja Schedule: Sunday Puja rotation, 2nd Sunday; no time listed",
+      "weeks_of_month": [
+        2
+      ]
+    },
+    {
+      "title": "Hindu Temple of Arizona — Balaji & Krishnaji Puja",
+      "location": "Hindu Temple of Arizona, 3033 Hayden Rd, Scottsdale, AZ 85251",
+      "url": "https://hindutempleaz.org/",
+      "source": "Hindu Temple of Arizona",
+      "weekday": "Sunday",
+      "schedule_text": "official homepage Weekly Puja Schedule: Sunday Puja rotation, 3rd Sunday; no time listed",
+      "weeks_of_month": [
+        3
+      ]
+    },
+    {
+      "title": "Hindu Temple of Arizona — Shivji Puja",
+      "location": "Hindu Temple of Arizona, 3033 Hayden Rd, Scottsdale, AZ 85251",
+      "url": "https://hindutempleaz.org/",
+      "source": "Hindu Temple of Arizona",
+      "weekday": "Sunday",
+      "schedule_text": "official homepage Weekly Puja Schedule: Sunday Puja rotation, 4th Sunday; no time listed",
+      "weeks_of_month": [
+        4
+      ]
+    },
+    {
+      "title": "Hindu Temple of Arizona — Ganeshji Puja",
+      "location": "Hindu Temple of Arizona, 3033 Hayden Rd, Scottsdale, AZ 85251",
+      "url": "https://hindutempleaz.org/",
+      "source": "Hindu Temple of Arizona",
+      "weekday": "Sunday",
+      "schedule_text": "official homepage Weekly Puja Schedule: Sunday Puja rotation, 5th Sunday; no time listed",
+      "weeks_of_month": [
+        5
+      ]
+    },
+    {
+      "title": "Sai Dhyan Mandir — Rudra Abhishekam",
+      "location": "Sai Dhyan Mandir, 1430 W Warner Rd, Ste 152, Gilbert, AZ 85233",
+      "url": "https://saidhyanmandir.org/",
+      "source": "Sai Dhyan Mandir",
+      "weekday": "Monday",
+      "schedule_text": "official homepage weekly schedule: Monday RUDRA ABHISHEKAM - 7 PM",
+      "start_time": "19:00"
+    },
+    {
+      "title": "Sai Dhyan Mandir — Hanuman Pooja",
+      "location": "Sai Dhyan Mandir, 1430 W Warner Rd, Ste 152, Gilbert, AZ 85233",
+      "url": "https://saidhyanmandir.org/",
+      "source": "Sai Dhyan Mandir",
+      "weekday": "Tuesday",
+      "schedule_text": "official homepage weekly schedule: Tuesday HANUMAN POOJA - 7 PM",
+      "start_time": "19:00"
+    },
+    {
+      "title": "Sai Dhyan Mandir — Sai Baba Abhishekam",
+      "location": "Sai Dhyan Mandir, 1430 W Warner Rd, Ste 152, Gilbert, AZ 85233",
+      "url": "https://saidhyanmandir.org/",
+      "source": "Sai Dhyan Mandir",
+      "weekday": "Thursday",
+      "schedule_text": "official homepage weekly schedule: Thursday ABHISHEKAM: 6:45 PM",
+      "start_time": "18:45"
+    },
+    {
+      "title": "Sai Dhyan Mandir — Weekly Bhajan",
+      "location": "Sai Dhyan Mandir, 1430 W Warner Rd, Ste 152, Gilbert, AZ 85233",
+      "url": "https://saidhyanmandir.org/",
+      "source": "Sai Dhyan Mandir",
+      "weekday": "Thursday",
+      "schedule_text": "official homepage weekly schedule: Bhajan conducted on Thursday at 7:15 PM (in-person)",
+      "start_time": "19:15"
+    },
+    {
+      "title": "Arizona Shiva Vishnu Temple — Somavara Rudra Abhishekam",
+      "location": "Arizona Shiva Vishnu Temple, 1989 W Elliot Rd Suite #7, Chandler, AZ 85224",
+      "url": "https://www.arizonashivavishnu.org/",
+      "source": "Arizona Shiva Vishnu Temple",
+      "weekday": "Monday",
+      "schedule_text": "official homepage: Somavara Rudra Abhishekam, Every Monday 7:00 pm",
+      "start_time": "19:00"
     }
   ]
 }

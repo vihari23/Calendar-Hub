@@ -204,16 +204,18 @@ def auto_from_ekta(url, now, fetcher):
             times = (time(10, 15), time(11, 15))
             link = ("https://www.ektamandiraz.org/wp-content/uploads/2026/11/"
                     "WhatsApp-Image-2026-10-31-at-8.02.49-AM-569x1024.jpeg")
-        start_time, end_time = times or (time(8), time(9))
         note = (("Official November 2026 flyer confirms 10:15 AM start; the 60-minute "
                  "end is a CALENDAR DISPLAY WINDOW, not a confirmed ceremony end time.")
                 if flyer_override else
                 "Organizer's matching detail page confirms this ceremony time."
                 if times else
-                "8:00–9:00 AM is a calendar reminder window, NOT a confirmed ceremony time. "
+                "Ceremony time is not published, so this is an all-day entry. "
                 "Check the official event page before visiting.")
-        start = datetime.combine(when, start_time, tz).isoformat()
-        end = datetime.combine(when, end_time, tz).isoformat()
+        if times:
+            start = datetime.combine(when, times[0], tz).isoformat()
+            end = datetime.combine(when, times[1], tz).isoformat()
+        else:
+            start, end = when.isoformat(), (when + timedelta(days=1)).isoformat()
         results.append(normalize({
             "title": f"Ekta Mandir — {title}",
             "start": start, "end": end, "location": ADDRESS,
@@ -229,20 +231,24 @@ def auto_from_ekta(url, now, fetcher):
         headings = {(m.group(1).lower(), int(m.group(2))) for m in HOME_HEAD.finditer(home)}
         for match in HOME_EVENT.finditer(home):
             title, day, month = match.groups()
-            if (month.lower(), now.year) not in headings:
-                continue
+            year = now.year
+            if (month.lower(), year) not in headings:
+                # In December the homepage can already show next January.
+                if not (now.month == 12 and (month.lower(), year + 1) in headings):
+                    continue
+                year += 1
             try:
-                when = date(now.year, MONTHS[month.capitalize()], int(day))
+                when = date(year, MONTHS[month.capitalize()], int(day))
             except (ValueError, KeyError):
                 continue
             if not now.date() <= when <= now.date() + timedelta(days=60):
                 continue
             results.append(normalize({
                 "title": "Ekta Mandir — TatTvamAsi Ayyappa Bhajan and Puja",
-                "start": datetime.combine(when, time(8), tz).isoformat(),
-                "end": datetime.combine(when, time(9), tz).isoformat(),
+                "start": when.isoformat(),
+                "end": (when + timedelta(days=1)).isoformat(),
                 "location": ADDRESS, "url": home_url, "source": home_url,
-                "description": "Official temple homepage announcement. 8:00–9:00 AM is a reminder window, NOT a verified event time."
+                "description": "Official temple homepage announcement. Time not published (all-day entry); verify before visiting."
             }))
     except Exception:
         # Religious-events listing remains independently authoritative.

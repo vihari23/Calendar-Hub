@@ -32,9 +32,9 @@ class DatedTempleImporterTests(unittest.TestCase):
         result=hanuman_from_html(html,HAN_URL,NOW)
         self.assertEqual(result["status"],"future_events")
         self.assertEqual(len(result["events"]),1)
-        self.assertEqual(result["events"][0]["start"].date().isoformat(),"2026-11-21")
-        self.assertFalse(result["events"][0]["all_day"])
-        self.assertEqual(result["events"][0]["start"].hour,8)
+        self.assertEqual(result["events"][0]["start"].isoformat(),"2026-11-21")
+        self.assertTrue(result["events"][0]["all_day"])
+        self.assertIn("10225 N Metro Parkway E",result["events"][0]["location"])
 
     def test_hanuman_future_wrong_weekday_cannot_publish(self):
         html="<ul><li>11-21-2026, Sunday<ul><li>HANUMAAN SPECIAL PUJA</li></ul></li></ul>"

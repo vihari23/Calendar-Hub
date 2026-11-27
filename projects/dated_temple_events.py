@@ -86,18 +86,24 @@ def _range(text):
     return (start,end) if end>start else None
 
 
+ADDRESSES = {
+    "Sri Bhakta Hanuman Temple": "Sri Bhakta Hanumaan Temple, 10225 N Metro Parkway E, Phoenix, AZ 85051",
+    "Sri Lalitha Temple": "Sri Lalitha Temple, 3210 W Bell Rd, Phoenix, AZ 85053",
+}
+
+
 def _normalize(title,when,url,source,description,raw_time=None):
     from projects.build_feeds import normalize
-    start,end=raw_time or (time(8),time(9))
     if raw_time:
         description+=" Official page provides matching start and end times."
+        start=datetime.combine(when,raw_time[0],TZ).isoformat()
+        end=datetime.combine(when,raw_time[1],TZ).isoformat()
     else:
-        description+=" 8:00–9:00 AM is a default calendar window, NOT a confirmed event time. Check the temple before attending."
+        description+=" Time not published, so this is an all-day entry. Check the temple before attending."
+        start,end=when.isoformat(),(when+timedelta(days=1)).isoformat()
     return normalize({
-        "title":title,
-        "start":datetime.combine(when,start,TZ).isoformat(),
-        "end":datetime.combine(when,end,TZ).isoformat(),
-        "location":"Phoenix, Arizona, USA","url":url,"source":source,
+        "title":title,"start":start,"end":end,
+        "location":ADDRESSES.get(source,"Phoenix, Arizona, USA"),"url":url,"source":source,
         "description":description
     })
 

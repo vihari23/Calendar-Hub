@@ -18,7 +18,13 @@ SLUGS=("arizona-telugu","phoenix-temples","workday-releases","phoenix-road-closu
 MAX_BYTES=1_500_000
 CITIES=("arizona","phoenix","tempe","glendale","peoria","scottsdale","chandler","mesa","gilbert","surprise","goodyear","avondale","queen creek")
 TELUGU=("telugu","telangana","bathukamma","ugadi","sankranti","tollywood","sri rama kalyan","ram miriyala")
-SPECIAL=("ugadi","kalyanam","kalyanotsavam","brahmotsavam","rathotsavam","navaratri","navratri","shivarathri","shivaratri","vaikunta","dussehra","vijayadashami","deepavali","diwali","chandi homam","maharudram","kar thika","karthika","anniversary celebrations")
+SPECIAL=("ugadi","kalyanam","kalyanotsavam","brahmotsavam","rathotsavam","navaratri","navratri","shivarathri","shivaratri","vaikunta","dussehra","vijayadashami","deepavali","diwali","chandi homam","maharudram","karthika","kartik","anniversary celebrations",
+       "janmashtami","janmastami","krishnashtami","gokulashtami","ganesh chaturthi","ganesha chaturthi",
+       "vinayaka chaturthi","vinayaka chavithi","rama navami","ram navami","sri rama navami",
+       "hanuman jayanti","hanuman jayanthi","hanumath jayanthi","sankranti","pongal","lohri",
+       "guru purnima","guru poornima","shivaratri","skanda sasti","skanda shashti","tulasi vivah",
+       "annakut","govardhan","onam","bonalu","bathukamma","raksha bandhan","akshaya tritiya",
+       "mahotsav","utsavam","jayanti","jayanthi")
 
 def fetch(url):
     parsed=urlsplit(url)
@@ -102,7 +108,15 @@ def normalize(event):
                 location=str(event.get("location","")),url=link,
                 description=str(event.get("description","")),source=str(event.get("source","")),tentative=bool(event.get("tentative",False)))
 
-def auto_from_jsonld(url,kind):
+def is_special_temple_event(corpus):
+    corpus=corpus.lower()
+    # "holi" is matched as a whole word so "holiday" closures never qualify.
+    return any(k in corpus for k in SPECIAL) or re.search(r"\bholi\b",corpus) is not None
+
+
+def auto_from_jsonld(url,kind,skipped=None):
+    """Import JSON-LD events. Titles excluded by filters or invalid data are
+    appended to ``skipped`` (when given) so coverage gaps stay visible."""
     parser=Collector()
     parser.feed(fetch(url))
     output=[]
@@ -125,13 +139,22 @@ def auto_from_jsonld(url,kind):
                 corpus=(title+" "+desc+" "+str(item.get("organizer",""))).lower()
                 if kind=="arizona-telugu" and not any(k in corpus for k in TELUGU):
                     continue
-                if kind=="phoenix-temples" and not any(k in corpus for k in SPECIAL):
+                if kind=="phoenix-temples" and not is_special_temple_event(corpus):
+                    if skipped is not None: skipped.append({"title":title[:120],"reason":"not a recognized festival/special event"})
                     continue
-                event={"title":title,"start":item["startDate"],"end":item.get("endDate"),
+                end=item.get("endDate")
+                if not end and not re.fullmatch(r"\d{4}-\d{2}-\d{2}",str(item["startDate"])):
+                    # Organizer gave a start time but no end: use a labeled 1-hour window.
+                    start,_=read_iso(item["startDate"])
+                    end=(start+timedelta(hours=1)).isoformat()
+                    desc=(desc[:600]+" End time not published; 1-hour calendar window only.").strip()
+                event={"title":title,"start":item["startDate"],"end":end,
                        "location":where,"url":str(item.get("url",url)),"description":desc[:700],
                        "source":url}
                 output.append(normalize(event))
-            except (ValueError,TypeError,KeyError,OverflowError):
+            except (ValueError,TypeError,KeyError,OverflowError) as exc:
+                if skipped is not None:
+                    skipped.append({"title":str(item.get("name",""))[:120],"reason":"invalid event data: "+str(exc)[:80]})
                 continue
     return output
 
@@ -158,7 +181,8 @@ def auto_from_ganapati(url,now):
         for match in re.finditer(pattern,content,re.I):
             try:
                 month=datetime.strptime(match.group(1),"%b").month
-                when=date(now.year,month,int(match.group(2)))
+                year=now.year+1 if now.month==12 and month<now.month else now.year
+                when=date(year,month,int(match.group(2)))
                 if not now.date()<=when<=now.date()+timedelta(days=60):
                     continue
                 output.append(normalize({
@@ -376,7 +400,12 @@ def build(out,now=None,network=True):
                         from projects.ekta_events import auto_from_ekta
                         newer=auto_from_ekta(source["url"],now,fetch)
                     elif importer=="jsonld":
-                        newer=auto_from_jsonld(source["url"],slug)
+                        skipped=[]
+                        newer=auto_from_jsonld(source["url"],slug,skipped)
+                        audit_row=next((x for x in temple_audit if x["name"]==source["name"]),None)
+                        if audit_row is not None:
+                            audit_row["structured_events_imported"]=len(newer)
+                            audit_row["structured_events_skipped"]=skipped[:40]
                     else:
                         continue
                     events.extend(newer);discovered+=len(newer);accessible+=1
@@ -448,10 +477,7 @@ def build(out,now=None,network=True):
             notes_for_workday=f"{len(calendar_checkpoints)} source-labeled schedule checks and planning milestones generated"
         if slug=="phoenix-temples" and manifest.get("regular_schedules"):
             from projects.temple_recurrences import build_regular_events
-            dated_days={(s,e["start"] if e["all_day"] else e["start"].date())
-                        for e in events for s in {x["source"] for x in manifest["regular_schedules"]}
-                        if e.get("source")==s}
-            regular=build_regular_events(manifest["regular_schedules"],now,skip=dated_days)
+            regular=build_regular_events(manifest["regular_schedules"],now)
             events.extend(normalize(item) for item in regular)
         # Published subscriptions contain current or future events only. Historical
         # audit records remain in project.json, not on subscribers' calendars.

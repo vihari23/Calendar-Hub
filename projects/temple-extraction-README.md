@@ -10,7 +10,7 @@ Daily source-by-source checks inspect each of the temple's official pages in the
 
 **Local tests:** `pip install -r projects/requirements-temples.txt` and `python -m unittest projects.test_temple_extraction -v`. For OCR tests install the system `tesseract` binary.
 
-**Source-specific dated importers:** Sri Bhakta Hanuman Temple's upcoming programs and Sri Lalitha Temple's explicit-year Upcoming Events table are parsed with `projects/dated_temple_events.py`. Only explicitly dated future special events are eligible. Day-of-week mismatches, undated month grids, and recurring weekday schedules never generate future dates. An absent or out-of-date event schedule is not disguised as a healthy event import: `feeds/temple-review.json` records `dated_schedule_status`, `latest_explicit_event_date`, `dated_entries_found`, and `auto_published`. The publisher warns on stale calendars and fails its public verification if the source-specific importer does not produce diagnostics. When ceremony hours are not confirmed, 08:00–09:00 is clearly labeled as an unverified reminder window.
+**Source-specific dated importers:** Sri Bhakta Hanuman Temple's upcoming programs and Sri Lalitha Temple's explicit-year Upcoming Events table are parsed with `projects/dated_temple_events.py`. Only explicitly dated future special events are eligible. Day-of-week mismatches, undated month grids, and recurring weekday schedules never generate future dates. An absent or out-of-date event schedule is not disguised as a healthy event import: `feeds/temple-review.json` records `dated_schedule_status`, `latest_explicit_event_date`, `dated_entries_found`, and `auto_published`. The publisher warns on stale calendars and fails its public verification if the source-specific importer does not produce diagnostics. When ceremony hours are not published, the event is an all-day entry (never a made-up time).
 
 
 ## Flyer-to-ICS completeness validation
@@ -51,11 +51,13 @@ bounded image/PDF scans, and manually verified poster events.
 ## Regular weekly temple services
 
 `regular_schedules` in `projects/phoenix-temples/project.json` lists services a
-temple publishes as standing weekly schedules (currently Sri Bhakta Hanuman
-Temple's official "Temple Hours & Pooja Schedule" flyer). `projects/temple_recurrences.py`
+temple publishes as standing weekly schedules (Sri Bhakta Hanuman, Sri Venkata
+Krishna Kshetra, Sri Lalitha, Hindu Temple of Arizona, Sai Dhyan Mandir and Arizona
+Shiva Vishnu, each from its own official page or flyer). `projects/temple_recurrences.py`
 expands them into dated entries over a rolling 8-week window each run. They are
-titled "(weekly schedule)", marked TENTATIVE, and use a 60-minute display window
-because the temple publishes start times only. A dated announcement from the same
-temple on the same day replaces that day's regular entries. Lunar observances
+titled "(weekly schedule)" and marked TENTATIVE. A published end time is used when
+given; otherwise a 60-minute display window is labeled as such, and a service with
+no published time is an all-day entry. Dated announcements are published alongside
+regular services and never hide them. Lunar observances
 (Pradosham, Krittikai) and daily Nitya Pooja/Arati are not generated. Update the
 list when the temple changes its flyer.

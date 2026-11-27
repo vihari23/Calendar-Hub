@@ -34,17 +34,18 @@ class EktaImporterTests(unittest.TestCase):
             return '<div>Details pending</div>'
         events = auto_from_ekta(URL, NOW, fetch)
         titles = [e["title"] for e in events]
-        days = [e["start"].date().isoformat() for e in events]
+        day = lambda e: (e["start"] if e["all_day"] else e["start"].date()).isoformat()
+        days = [day(e) for e in events]
         self.assertEqual(len(events), 7)
         self.assertNotIn("Ekta Mandir — Yoga Classes", titles)
         self.assertIn("2027-01-16", days)
         self.assertIn("2026-11-15", days)
-        self.assertTrue(all(not e["all_day"] for e in events))
-        self.assertTrue(all(e["start"].hour == 8 for e in events if e["start"].date().isoformat() != "2026-11-21"))
-        balaji = next(e for e in events if e["start"].date().isoformat() == "2026-11-21")
+        # No published time -> all-day entry, never a made-up 8 AM slot.
+        self.assertTrue(all(e["all_day"] for e in events if day(e) != "2026-11-21"))
+        balaji = next(e for e in events if day(e) == "2026-11-21")
         self.assertEqual((balaji["start"].hour, balaji["start"].minute), (10, 15))
         self.assertIn("CALENDAR DISPLAY WINDOW", balaji["description"])
-        self.assertTrue(any("NOT a confirmed ceremony time" in e["description"] for e in events))
+        self.assertTrue(any("Ceremony time is not published" in e["description"] for e in events))
 
     def test_absent_year_is_not_fabricated(self):
         page = card("21", "November", "Saturday", "Balaji Abishek", "/balaji")
