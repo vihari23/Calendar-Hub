@@ -197,6 +197,10 @@ def check_feed(f,now,getter=download,publish_getter=recent_successful_publicatio
             detail="ICS validated; event generation timestamp verified"
         result.update(status=("stale" if age>f["max_age_hours"] else "healthy"),
                       detail=("Feed publication/generation is older than configured threshold" if age>f["max_age_hours"] else detail))
+        # A readable, fresh feed can still be useless if nothing lies ahead.
+        result["upcoming_count"]=len(found["upcoming"])
+        if not found["upcoming"]:
+            result["attention"]="No upcoming events in the next 365 days"
     except Exception as exc:
         result.update(status="error",detail=str(exc)[:220])
     return result
@@ -209,7 +213,7 @@ def dashboard(cfg,status):
     today=datetime.fromisoformat(status["checked_at_utc"]).astimezone(PHOENIX).date()
     horizon=today+timedelta(days=cfg["look_ahead_days"])
     for f in readings:
-        cards.append('<article data-feed="'+safe(f["id"])+'"><div class="top"><span>'+safe(f["kind"])+'</span><strong class="'+safe(f["status"])+'">'+safe(f["status"])+'</strong></div><h2>'+safe(f["name"])+'</h2><p>'+safe(f["description"])+'</p><p class="quiet">'+safe(f["detail"])+'</p><dl><dt>Events</dt><dd>'+str(f["events"])+'</dd><dt>Last generation / publication</dt><dd>'+safe(str(f.get("age_hours","unknown"))+" hours ago")+'</dd></dl><p><a href="'+safe(f["url"])+'">Subscription ICS</a> · <a href="'+safe(f["source_repository"])+'">Source repository</a></p></article>')
+        cards.append('<article data-feed="'+safe(f["id"])+'"><div class="top"><span>'+safe(f["kind"])+'</span><strong class="'+safe(f["status"])+'">'+safe(f["status"])+'</strong>'+('<strong class="stale" title="'+safe(f["attention"])+'">no upcoming</strong>' if f.get("attention") else '')+'</div><h2>'+safe(f["name"])+'</h2><p>'+safe(f["description"])+'</p><p class="quiet">'+safe(f["detail"])+'</p><dl><dt>Events</dt><dd>'+str(f["events"])+'</dd><dt>Last generation / publication</dt><dd>'+safe(str(f.get("age_hours","unknown"))+" hours ago")+'</dd></dl><p><a href="'+safe(f["url"])+'">Subscription ICS</a> · <a href="'+safe(f["source_repository"])+'">Source repository</a></p></article>')
         for e in f["upcoming"]:
             if today<=date.fromisoformat(e["date"])<=horizon:
                 agenda.append((e["start"],f["id"],f["name"],e))
@@ -270,6 +274,9 @@ def build(config,output,now=None,getter=download):
             if source.get("notes") and source.get("auto_discovered",0)==0:
                 f["detail"]+="; automatic discovery coverage is limited"
     report["healthy"]=all(f["status"] in ("healthy","disabled") for f in report["feeds"])
+    # Separate from health: feeds that publish correctly but have nothing ahead.
+    report["attention"]=[{"id":f["id"],"name":f["name"],"reason":f["attention"]}
+                         for f in report["feeds"] if f.get("attention")]
     output=Path(output)
     output.mkdir(parents=True,exist_ok=True)
     (output/"status.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf8")

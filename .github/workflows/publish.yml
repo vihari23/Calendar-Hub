@@ -39,7 +39,7 @@ jobs:
           node tests/test_scriptable.mjs
       - name: Build and validate five independent ICS feeds
         run: |
-          python -m unittest projects.test_feeds projects.test_temple_extraction projects.test_source_audits projects.test_ekta_events projects.test_dated_temple_events projects.test_temple_reconciliation projects.test_temple_recurrences projects.test_review_fixes projects.test_stadium_events -v
+          python -m unittest projects.test_feeds projects.test_temple_extraction projects.test_source_audits projects.test_ekta_events projects.test_dated_temple_events projects.test_temple_reconciliation projects.test_temple_recurrences projects.test_review_fixes projects.test_source_blocks projects.test_stadium_events -v
           python -m projects.build_feeds --out dist/feeds
       - name: Verify live ICS feeds and generate dashboard
         env:

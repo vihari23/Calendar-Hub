@@ -35,7 +35,11 @@ def fetch(url):
         data=response.read(MAX_BYTES+1)
     if len(data)>MAX_BYTES:
         raise ValueError("Source exceeds size limit")
-    return data.decode("utf-8","replace")
+    text=data.decode("utf-8","replace")
+    from projects.challenge import is_bot_challenge
+    if is_bot_challenge(text):
+        raise ValueError("blocked: site served an anti-bot verification page instead of content")
+    return text
 
 class Collector(HTMLParser):
     def __init__(self):
@@ -342,7 +346,7 @@ def build(out,now=None,network=True):
             events.append(normalize(event))
         discovered=0; errors=[]; attempted=0; accessible=0
         temple_audit=[]; temple_review=[]
-        telugu_audit=None; workday_audit=None; road_checks=[]
+        telugu_audit=None; workday_audit=None; road_checks=[]; known_blocked=[]
         if network and slug=="arizona-telugu":
             from projects.source_audits import audit_telugu
             telugu_audit=audit_telugu(manifest["sources"],now)
@@ -445,7 +449,10 @@ def build(out,now=None,network=True):
                 road_checks.append({"name":"ADOT weekend advisory","url":"https://azdot.gov/adot-news",
                                     "status":"blocked" if "403" in str(exc) else "error",
                                     "warning":str(exc)[:150]})
-                errors.append("ADOT advisory: "+str(exc)[:130])
+                if "403" in str(exc):
+                    known_blocked.append("ADOT weekend advisory")
+                else:
+                    errors.append("ADOT advisory: "+str(exc)[:130])
             # Register the official SR 51 restrictions page as a third
             # independently checked source, even when ADOT blocks automated fetches.
             attempted+=1
@@ -460,7 +467,10 @@ def build(out,now=None,network=True):
                 road_checks.append({"name":"ADOT SR 51 restrictions","url":sr51_url,
                                     "status":"blocked" if "403" in str(exc) or "429" in str(exc) else "error",
                                     "warning":str(exc)[:150]})
-                errors.append("ADOT SR 51 reference: "+str(exc)[:130])
+                if "403" in str(exc):
+                    known_blocked.append("ADOT SR 51 restrictions")
+                else:
+                    errors.append("ADOT SR 51 reference: "+str(exc)[:130])
             (out/"road-audit.json").write_text(json.dumps({
                 "generated_utc":now.astimezone(UTC).isoformat(),
                 "source_audits":road_checks,"registered_sources":len(manifest["sources"]),
@@ -506,6 +516,9 @@ def build(out,now=None,network=True):
             notes.append("All registered Telugu source pages checked with bounded HTML/PDF/flyer extraction; candidates require verification.")
         if road_checks:
             notes.append("Road source status is in road-audit.json; keyless AZ511 WZDx is the automatic fallback.")
+        if known_blocked:
+            notes.append("Known block: ADOT refuses automated requests from GitHub (HTTP 403) for "+
+                         ", ".join(known_blocked)+"; still retried daily, and AZ511 WZDx is the active source.")
         if network and slug in ("arizona-telugu","phoenix-temples") and not discovered:
             notes.append("Accessible event pages yielded no new qualifying structured events.")
         if slug=="phoenix-temples" and network:

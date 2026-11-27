@@ -50,6 +50,16 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(r["status"],"healthy")
         self.assertEqual(r["freshness_basis"],"github_actions_success")
 
+    def test_feed_with_nothing_ahead_is_flagged_but_still_healthy(self):
+        past=sample().replace(b"20261114T080000",b"20261101T080000")
+        r=check_feed(item(),NOW,lambda _:past)
+        self.assertEqual(r["status"],"healthy")
+        self.assertEqual(r["upcoming_count"],0)
+        self.assertIn("No upcoming events",r["attention"])
+        ok=check_feed(item(),NOW,lambda _:sample())
+        self.assertEqual(ok["upcoming_count"],1)
+        self.assertNotIn("attention",ok)
+
     def test_network_error(self):
         def fail(url):raise ValueError("service unavailable")
         self.assertEqual(check_feed(item(),NOW,fail)["status"],"error")

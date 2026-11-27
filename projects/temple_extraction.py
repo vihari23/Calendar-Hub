@@ -61,6 +61,13 @@ def safe_url(base,url,source_host):
         return None
     return candidate
 
+from projects.challenge import is_bot_challenge
+
+
+class BotChallenge(ValueError):
+    """Site answered with an anti-bot check page; content was not accessible."""
+
+
 def fetch_bytes(url,limit=MAX_ASSET_BYTES):
     req=Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; VihariCalendarHub/2.0)",
         "Accept":"text/html,application/pdf,image/*,*/*"})
@@ -271,6 +278,8 @@ def scan_source(source,now,fetcher=fetch_bytes,browser=None,topic_pattern=None):
         if not(typ.startswith("text/") or b"<html" in page[:1000].lower()):
             raise ValueError("Unexpected main-page content type: "+typ)
         html=page.decode("utf-8","replace")
+        if is_bot_challenge(html):
+            raise BotChallenge("Site served an anti-bot verification page instead of content; events cannot be read automatically")
         parser=Page();parser.feed(html)
         visible="\n".join(parser.text)
         report["html_checked"]=True
@@ -311,6 +320,6 @@ def scan_source(source,now,fetcher=fetch_bytes,browser=None,topic_pattern=None):
         report["status"]="partial" if report["warnings"] else (
             "review_needed" if report["candidates"] else "no_verified_events")
     except Exception as e:
-        report["status"]="blocked" if ("403" in str(e) or "429" in str(e)) else "error"
+        report["status"]="blocked" if (isinstance(e,BotChallenge) or "403" in str(e) or "429" in str(e)) else "error"
         report["warnings"].append(str(e)[:200])
     return report
