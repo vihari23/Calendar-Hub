@@ -38,8 +38,11 @@ jobs:
           node --input-type=module --check < scriptable/CalendarHubWidget.js
           node tests/test_scriptable.mjs
       - name: Build and validate five independent ICS feeds
+        env:
+          # Optional: enables the AZ511 developer Events API for road closures.
+          AZ511_API_KEY: ${{ secrets.AZ511_API_KEY }}
         run: |
-          python -m unittest projects.test_feeds projects.test_temple_extraction projects.test_source_audits projects.test_ekta_events projects.test_dated_temple_events projects.test_temple_reconciliation projects.test_temple_recurrences projects.test_review_fixes projects.test_source_blocks projects.test_stadium_events -v
+          python -m unittest projects.test_feeds projects.test_temple_extraction projects.test_source_audits projects.test_ekta_events projects.test_dated_temple_events projects.test_temple_reconciliation projects.test_temple_recurrences projects.test_review_fixes projects.test_source_blocks projects.test_stadium_events projects.test_az511_events -v
           python -m projects.build_feeds --out dist/feeds
       - name: Verify live ICS feeds and generate dashboard
         env:
@@ -143,13 +146,13 @@ jobs:
           assert stadium["source_index"]=="https://www.statefarmstadium.com/events"
           assert len(telugu["source_audits"])==telugu["registered_sources"]==12
           assert len(workday["source_audits"])==workday["registered_sources"]==4
-          assert len(road["source_audits"])==road["checked_sources"]==road["registered_sources"]==3
+          assert len(road["source_audits"])==road["checked_sources"]==road["registered_sources"]==4
           assert source["arizona-telugu"]["source_checks"]==12
           assert source["workday-releases"]["source_checks"]==4
           assert source["workday-releases"]["events"]>=120,"Workday recurring coverage unexpectedly missing"
-          assert source["phoenix-road-closures"]["source_checks"]==3
+          assert source["phoenix-road-closures"]["source_checks"]==4
           assert telugu["requires_human_review"] and workday["requires_human_review"]
-          print("Full-source audits verified: Telugu 12, Workday 4, road 3")
+          print("Full-source audits verified: Telugu 12, Workday 4, road 4")
           for slug in expected:
               body=fetch("feeds/"+slug+".ics")
               assert body.startswith(b"BEGIN:VCALENDAR\r\n"),slug+" missing calendar start"

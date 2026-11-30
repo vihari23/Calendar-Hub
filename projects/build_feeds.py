@@ -435,6 +435,29 @@ def build(out,now=None,network=True):
                                     "status":"blocked" if "403" in str(exc) else "error",
                                     "warning":str(exc)[:150]})
                 errors.append("AZ511 WZDx: "+str(exc)[:160])
+            # AZ511 developer Events API: richer than WZDx, needs the
+            # AZ511_API_KEY secret. Missing key is a note, not a warning.
+            from projects.az511_events import auto_from_az511, NotConfigured, API_URL as AZ511_API
+            attempted+=1
+            try:
+                newer,checked=auto_from_az511(now,normalize)
+                accessible+=1
+                events.extend(newer);discovered+=len(newer)
+                road_checks.append({"name":"AZ511 Events API (developer key)","url":AZ511_API,
+                                    "status":"accessible","records_checked":checked,
+                                    "eligible_closures":len(newer)})
+                az511_api_state="active"
+            except NotConfigured:
+                road_checks.append({"name":"AZ511 Events API (developer key)","url":AZ511_API,
+                                    "status":"not_configured",
+                                    "note":"Add the AZ511_API_KEY repository secret to enable."})
+                az511_api_state="not_configured"
+            except Exception as exc:
+                road_checks.append({"name":"AZ511 Events API (developer key)","url":AZ511_API,
+                                    "status":"blocked" if "401" in str(exc) or "403" in str(exc) else "error",
+                                    "warning":str(exc)[:150]})
+                errors.append("AZ511 Events API: "+str(exc)[:160])
+                az511_api_state="error"
             attempted+=1
             try:
                 news=fetch("https://azdot.gov/adot-news")
@@ -476,7 +499,9 @@ def build(out,now=None,network=True):
                 "source_audits":road_checks,"registered_sources":len(manifest["sources"]),
                 "checked_sources":len(road_checks),
                 "warnings":errors,
-                "notes":["AZ511 basic Events API needs a developer key; keyless WZDx is the automatic source.",
+                "notes":[("AZ511 Events API (developer key) is active alongside keyless WZDx."
+                          if az511_api_state=="active" else
+                          "AZ511 Events API needs the AZ511_API_KEY secret; keyless WZDx is the automatic source."),
                          "A valid calendar does not prove road data completeness. Check AZ511 before driving."],
                 "automatic_events_found":discovered,
             },indent=2)+"\n",encoding="utf-8")
@@ -554,7 +579,7 @@ def build(out,now=None,network=True):
         source_rows=(temple_audit if slug=="phoenix-temples" else
                      extended["source_audits"] if extended else road_checks)
         processed=(len(source_rows) if network and source_rows else attempted)
-        reachable=(sum(r["status"] not in ("blocked","error","unverified","incomplete") for r in source_rows)
+        reachable=(sum(r["status"] not in ("blocked","error","unverified","incomplete","not_configured") for r in source_rows)
                    if network and source_rows else accessible)
         pdf_count=sum(r.get("pdf_scanned",0) for r in source_rows)
         pdf_ocr=sum(r.get("pdf_pages_ocr",0) for r in source_rows)
