@@ -238,7 +238,7 @@ def extract_candidates(text,now,origin,kind="html",max_days=180,topic_pattern=No
     out.sort(key=lambda x:(x["date"] is None,x["date"] or "9999",x["title"].lower()))
     return out[:MAX_REVIEW_PER_SOURCE]
 
-def asset_candidates(items,base,source_host):
+def asset_candidates(items,base,source_host,skip_path=None):
     possible={}
     for kind,url,desc in items:
         safe=safe_url(base,url,source_host)
@@ -248,6 +248,8 @@ def asset_candidates(items,base,source_host):
         is_image=bool(re.search(r"\.(?:png|jpg|jpeg|webp)(?:$|/)",parsed.path,re.I)) or (
             "static.wixstatic.com" in (parsed.hostname or "") and "/media/" in parsed.path)
         if not(is_pdf or is_image):continue
+        # Caller-supplied path filter, e.g. past-event photo galleries.
+        if skip_path is not None and skip_path.search(parsed.path):continue
         score=len(KEYWORDS.findall(desc+" "+parsed.path.split("/")[-1]))
         if SKIP.search(desc+" "+parsed.path.split("/")[-1]):score-=3
         if score<=0:continue
@@ -259,7 +261,7 @@ def asset_candidates(items,base,source_host):
     images=[(url,t) for url,t in assets if t[1]=="image"][:MAX_IMAGE_ASSETS]
     return [(url,kind[1]) for url,kind in pdfs+images]
 
-def scan_source(source,now,fetcher=fetch_bytes,browser=None,topic_pattern=None):
+def scan_source(source,now,fetcher=fetch_bytes,browser=None,topic_pattern=None,skip_path=None):
     url=source["url"];host=urlsplit(url).hostname or ""
     report={"name":source["name"],"url":url,"status":"unverified","html_checked":False,
             "pdf_scanned":0,"pdf_pages_ocr":0,"images_ocr":0,"assets_found":0,
@@ -289,7 +291,7 @@ def scan_source(source,now,fetcher=fetch_bytes,browser=None,topic_pattern=None):
             visible="\n".join(parser.text)
             report["browser_rendered"]=True
         report["candidates"]=extract_candidates(visible,now,url,"html",topic_pattern=topic_pattern)
-        candidates=asset_candidates(parser.items,url,host)
+        candidates=asset_candidates(parser.items,url,host,skip_path=skip_path)
         # Sources with a directly linked PDF or image but generic filenames
         # should still get scanned when the anchor says 'Download calendar'.
         report["assets_found"]=len(candidates)
