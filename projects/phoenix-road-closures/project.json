@@ -12,6 +12,11 @@
       "import": "wzdx"
     },
     {
+      "name": "AZ511 Events API (developer key)",
+      "url": "https://az511.com/api/v2/get/event",
+      "import": "az511_api"
+    },
+    {
       "name": "ADOT Upcoming SR 51 Closures",
       "url": "https://azdot.gov/current-and-upcoming-sr-51-closures-and-restrictions",
       "import": "discovery"
