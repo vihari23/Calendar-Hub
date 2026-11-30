@@ -24,17 +24,20 @@
     {
       "name": "American Telugu Association",
       "url": "https://americanteluguassociation.org/regional-coordinator.php",
-      "import": "discovery"
+      "import": "discovery",
+      "scope": "national"
     },
     {
       "name": "TANA Events",
       "url": "https://events.tana.org/",
-      "import": "discovery"
+      "import": "discovery",
+      "scope": "national"
     },
     {
       "name": "NATS",
       "url": "https://www.natsworld.org/nats-global/upcoming-events",
-      "import": "discovery"
+      "import": "discovery",
+      "scope": "national"
     },
     {
       "name": "AZIndia",
@@ -54,7 +57,8 @@
     {
       "name": "Sulekha",
       "url": "https://events.sulekha.com/",
-      "import": "discovery"
+      "import": "discovery",
+      "scope": "national"
     },
     {
       "name": "TodayTelugu",

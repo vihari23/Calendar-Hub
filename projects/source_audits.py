@@ -21,8 +21,25 @@ RELEASE = re.compile(r"\b(20\d{2})\s*R([12])\s*(?:Feature\s+)?Release\b", re.I)
 RELEASE_ALT = re.compile(r"\b(?:Release\s+)?(20\d{2})\s*R([12])\b", re.I)
 CURATED = re.compile(r"Workday\s+(20\d{2})\s+R([12])", re.I)
 
+# Photo galleries hold past events; their images are never upcoming flyers.
+GALLERY_PATH = re.compile(r"/(?:photo[-_]?)?galler(?:y|ies)/", re.I)
+# National organizations list events from every region; keep only Arizona ones.
+ARIZONA = re.compile(
+    r"\b(?:Arizona|AZ|Phoenix|Tempe|Chandler|Mesa|Gilbert|Scottsdale|Glendale|"
+    r"Peoria|Surprise|Goodyear|Avondale|Queen\s+Creek)\b", re.I)
+
 def _audit_telugu_source(src, now, scanner):
-    return scanner(src, now, topic_pattern=TELUGU_EVENT)
+    row = scanner(src, now, topic_pattern=TELUGU_EVENT, skip_path=GALLERY_PATH)
+    if src.get("scope") == "national" and row.get("candidates"):
+        kept = [c for c in row["candidates"] if ARIZONA.search(c.get("title", ""))]
+        dropped = len(row["candidates"]) - len(kept)
+        if dropped:
+            row["candidates"] = kept
+            row["candidate_count"] = len(kept)
+            row["non_arizona_candidates_dropped"] = dropped
+            if not kept and row.get("status") == "review_needed":
+                row["status"] = "no_verified_events"
+    return row
 
 def audit_telugu(sources, now, scanner=scan_source):
     """Scan every registered source, including previously manual-only directories."""

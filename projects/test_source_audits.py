@@ -26,7 +26,7 @@ class AuditTests(unittest.TestCase):
         sources=[{"name":"Telugu A","url":"https://example.org/a"},
                  {"name":"Telugu B","url":"https://example.org/b"},
                  {"name":"Telugu C","url":"https://example.org/c"}]
-        def fake_scan(src,now,topic_pattern=None):
+        def fake_scan(src,now,topic_pattern=None,skip_path=None):
             if src["name"]=="Telugu B":
                 return {"name":src["name"],"status":"blocked","warnings":["HTTP 403"],
                         "candidates":[],"pdf_scanned":0,"images_ocr":0}
