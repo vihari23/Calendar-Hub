@@ -74,10 +74,14 @@ jobs:
         if: steps.pages_check.outputs.enabled == 'true'
         uses: actions/upload-pages-artifact@v4
         with:
+          # Unique per attempt: "Re-run failed jobs" otherwise finds two artifacts and cannot deploy.
+          name: github-pages-${{ github.run_attempt }}
           path: dist
       - name: Deploy Pages
         if: steps.pages_check.outputs.enabled == 'true'
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
       - name: Verify public ICS subscriptions and published Hub
         if: steps.pages_check.outputs.enabled == 'true'
         run: |
@@ -87,6 +91,7 @@ jobs:
           from datetime import datetime, timezone, timedelta
           from html import unescape
           from urllib.request import Request, urlopen
+          from projects.stadium_events import missing_ledger_events
           root="https://vihari23.github.io/Calendar-Hub/"
           expected=("arizona-telugu","phoenix-temples","workday-releases","phoenix-road-closures","state-farm-stadium")
           def fetch(name):
@@ -163,7 +168,8 @@ jobs:
               assert body.count(b"BEGIN:VEVENT")==source[slug]["events"],slug+" event count does not match source report"
               assert all(len(x)<=75 for x in body.split(b"\r\n")),slug+" ICS line exceeds 75 octets"
               if slug=="state-farm-stadium":
-                  assert names[slug]["events"]>=8,"Stadium schedule unexpectedly incomplete"
+                  missing=missing_ledger_events(body,"projects/state-farm-stadium/project.json")
+                  assert not missing,"Verified upcoming stadium events missing: "+"; ".join(missing)
                   assert b"SUMMARY:Cardinals vs." not in body and b" vs. Cardinals" not in body, "Cardinals game included"
               print(slug,"HTTP 200; RFC-style ICS boundaries valid; events",names[slug]["events"])
           html=fetch("index.html").decode("utf-8")
