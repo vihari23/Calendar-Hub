@@ -3,9 +3,10 @@ from datetime import datetime,timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json,unittest
-from projects.stadium_events import build,make_ics,excluded,parse_detail,source_scan,TZ
+from projects.stadium_events import build,make_ics,excluded,missing_ledger_events,parse_detail,source_scan,TZ
 
 NOW=datetime(2026,11,21,12,tzinfo=TZ)
+MANIFEST=Path("projects/state-farm-stadium/project.json")
 BASE="https://www.statefarmstadium.com/events/detail/"
 def e(title="Monster Jam",day="2027-05-08",start="17:00",slug="monster-jam-may8"):
     row={"title":title,"date":day,"source":BASE+slug}
@@ -58,15 +59,35 @@ class StadiumTests(unittest.TestCase):
             out=Path(d)
             audit=build(out,Path("projects/state-farm-stadium/project.json"),NOW,network=False)
             raw=(out/"state-farm-stadium.ics").read_bytes()
-            self.assertEqual(audit["events"],10)
-            self.assertEqual(raw.count(b"BEGIN:VEVENT"),10)
-            self.assertEqual(raw.count(b"END:VEVENT"),10)
+            self.assertEqual(audit["events"],14)
+            self.assertEqual(raw.count(b"BEGIN:VEVENT"),14)
+            self.assertEqual(raw.count(b"END:VEVENT"),14)
             self.assertTrue(raw.startswith(b"BEGIN:VCALENDAR\r\n"))
             self.assertTrue(raw.endswith(b"END:VCALENDAR\r\n"))
             self.assertTrue(all(len(line)<=75 for line in raw.split(b"\r\n")))
             self.assertNotIn(b"Cardinals vs.",raw)
             self.assertNotIn(b"vs. Cardinals",raw)
             self.assertTrue((out/"stadium-audit.json").exists())
-            self.assertEqual(len(json.loads(Path("projects/state-farm-stadium/project.json").read_text())["events"]),10)
+            self.assertEqual(len(json.loads(Path("projects/state-farm-stadium/project.json").read_text())["events"]),14)
+    def test_index_without_links_keeps_every_upcoming_verified_event(self):
+        # Dec 2026: the stadium site served an index with no event links.
+        now=datetime(2026,12,27,14,tzinfo=TZ)
+        with TemporaryDirectory() as d:
+            build(d,MANIFEST,now,downloader=lambda u:"<h1>Events</h1>")
+            raw=(Path(d)/"state-farm-stadium.ics").read_bytes()
+        self.assertEqual(raw.count(b"SUMMARY:InBody HYROX Phoenix"),4)
+        self.assertEqual(missing_ledger_events(raw,MANIFEST),[])
+    def test_completeness_check_ignores_past_events(self):
+        # The feed shrinks as events pass; that alone must never fail publishing.
+        now=datetime(2027,5,1,12,tzinfo=TZ)
+        with TemporaryDirectory() as d:
+            audit=build(d,MANIFEST,now,network=False)
+            raw=(Path(d)/"state-farm-stadium.ics").read_bytes()
+        self.assertEqual(audit["events"],1)
+        self.assertEqual(missing_ledger_events(raw,MANIFEST),[])
+    def test_completeness_check_reports_dropped_event(self):
+        rows=json.loads(MANIFEST.read_text())["events"]
+        raw=make_ics([r for r in rows if r["title"]!="Monster Jam"],NOW)
+        self.assertEqual(missing_ledger_events(raw,MANIFEST),["2027-05-08 Monster Jam"])
 
 if __name__=="__main__":unittest.main()

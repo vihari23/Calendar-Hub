@@ -192,6 +192,19 @@ def fold(line):
         else:cur+=ch
     return "\r\n".join(parts+[cur])+"\r\n"
 
+def event_uid(url,day):
+    return hashlib.sha256((url+"|"+day).encode()).hexdigest()[:24]+"@vihari-stadium"
+
+def missing_ledger_events(raw,manifest):
+    """Verified ledger events absent from a feed that were still upcoming when it was generated."""
+    text=raw.replace(b"\r\n ",b"").decode("utf-8")
+    stamp=re.search(r"X-VIHARI-GENERATED-UTC:(\d{8}T\d{6})Z",text).group(1)
+    generated=datetime.strptime(stamp,"%Y%m%dT%H%M%S").replace(tzinfo=timezone.utc)
+    today=generated.astimezone(TZ).date().isoformat()
+    rows=json.loads(Path(manifest).read_text(encoding="utf-8"))["events"]
+    return [r["date"]+" "+r["title"] for r in rows if r["date"]>=today
+            and "UID:"+event_uid(r["source"].rstrip("/"),r["date"]) not in text]
+
 def make_ics(events,now):
     stamp=now.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Vihari Calendar Hub//Stadium Events//EN",
@@ -206,7 +219,7 @@ def make_ics(events,now):
         unique[key]=event
     for (url,day),e in sorted(unique.items(),key=lambda x:(x[0][1],x[1].get("start",""))):
         d=date.fromisoformat(day)
-        uid=hashlib.sha256((url+"|"+day).encode()).hexdigest()[:24]+"@vihari-stadium"
+        uid=event_uid(url,day)
         lines.extend(["BEGIN:VEVENT","UID:"+uid,"DTSTAMP:"+stamp,"SUMMARY:"+escape(e["title"])])
         if e.get("start"):
             start=datetime.combine(d,time.fromisoformat(e["start"]),TZ).astimezone(timezone.utc)
